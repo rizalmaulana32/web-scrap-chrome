@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extension Test Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .test-box {
+      background: white;
+      padding: 30px;
+      margin: 20px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .test-box h2 {
+      color: #2563eb;
+      margin-top: 0;
+    }
+    .instruction {
+      background: #eff6ff;
+      padding: 15px;
+      border-left: 4px solid #3b82f6;
+      margin: 15px 0;
+    }
+    .success {
+      background: #d1fae5;
+      border-left-color: #10b981;
+    }
+    .error {
+      background: #fee2e2;
+      border-left-color: #ef4444;
+    }
+    code {
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+    .test-element {
+      padding: 20px;
+      background: #fef3c7;
+      border: 2px dashed #f59e0b;
+      border-radius: 8px;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+    .test-element:hover {
+      background: #fde68a;
+    }
+    img {
+      max-width: 200px;
+      display: block;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 Web Scraper Assistant - Test Page</h1>
+
+  <div class="test-box">
+    <h2>Step 1: Check Extension Status</h2>
+    <div class="instruction">
+      <strong>Instructions:</strong>
+      <ol>
+        <li>Press <code>F12</code> to open Developer Tools</li>
+        <li>Go to the <strong>Console</strong> tab</li>
+        <li>Look for this message: <code>Web Scraper Assistant content script loaded</code></li>
+      </ol>
+    </div>
+    <div id="status" class="instruction">
+      ⏳ Checking extension status... (check console)
+    </div>
+  </div>
+
+  <div class="test-box">
+    <h2>Step 2: Test Right-Click</h2>
+    <div class="instruction">
+      <strong>Instructions:</strong>
+      <ol>
+        <li><strong>Right-click</strong> on the yellow box below</li>
+        <li>Check console for: <code>Right-clicked element: ...</code></li>
+        <li>Look for <strong>"Extract Data"</strong> in the context menu</li>
+        <li>Click <strong>"Extract Data"</strong></li>
+      </ol>
+    </div>
+
+    <div class="test-element" id="testElement">
+      <h3>📦 Test Element - Right-click me!</h3>
+      <p>This is a test paragraph with some text content.</p>
+      <p>It contains multiple lines to test text extraction.</p>
+      <a href="https://example.com">Example Link 1</a> |
+      <a href="https://google.com">Example Link 2</a>
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%234F46E5'/%3E%3Ctext x='50' y='55' text-anchor='middle' fill='white' font-size='14'%3ETest Image%3C/text%3E%3C/svg%3E" alt="Test image for extraction">
+    </div>
+
+    <div id="clickStatus" class="instruction">
+      ℹ️ Right-click the yellow box above and select "Extract Data"
+    </div>
+  </div>
+
+  <div class="test-box">
+    <h2>Step 3: Check Popup</h2>
+    <div class="instruction">
+      <strong>Instructions:</strong>
+      <ol>
+        <li>After clicking "Extract Data", click the <strong>extension icon</strong> in your toolbar</li>
+        <li>You should see the extracted data in the popup</li>
+        <li>Check for:
+          <ul>
+            <li>Text content from the yellow box</li>
+            <li>2 links (Example Link 1 & 2)</li>
+            <li>1 test image</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="test-box">
+    <h2>🔍 Debugging Checklist</h2>
+    <div class="instruction">
+      <strong>If nothing happens, check:</strong>
+      <ol>
+        <li>✅ Extension is enabled at <code>chrome://extensions/</code></li>
+        <li>✅ This page shows console message: <code>Web Scraper Assistant content script loaded</code></li>
+        <li>✅ Right-clicking shows console message: <code>Right-clicked element: ...</code></li>
+        <li>✅ Context menu shows "Extract Data" option</li>
+        <li>✅ Service worker is active (check at chrome://extensions/)</li>
+      </ol>
+    </div>
+
+    <div class="instruction error">
+      <strong>Common Issue:</strong> Did you <strong>refresh this page</strong> after loading the extension?
+      <br><br>
+      <button onclick="location.reload()" style="padding: 10px 20px; background: #ef4444; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+        🔄 Refresh This Page
+      </button>
+    </div>
+  </div>
+
+  <div class="test-box">
+    <h2>📊 Console Debug Information</h2>
+    <div class="instruction">
+      <p>Check your console (F12) for these messages in order:</p>
+      <ol>
+        <li><code>Web Scraper Assistant content script loaded</code> - When page loads</li>
+        <li><code>Right-clicked element: HTMLDivElement</code> - When you right-click</li>
+        <li><code>Extracting data from element...</code> - When you click "Extract Data"</li>
+      </ol>
+    </div>
+
+    <div class="instruction success">
+      <strong>✅ If you see all these messages:</strong> Extension is working! Check the popup for extracted data.
+    </div>
+
+    <div class="instruction error">
+      <strong>❌ If you DON'T see these messages:</strong>
+      <ol>
+        <li>Go to <code>chrome://extensions/</code></li>
+        <li>Click the reload icon (🔄) on "Web Scraper Assistant"</li>
+        <li>Click "service worker" link and check for errors</li>
+        <li>Come back here and refresh this page (F5)</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    // Test if content script loaded
+    setTimeout(() => {
+      const status = document.getElementById('status');
+      const clickStatus = document.getElementById('clickStatus');
+
+      // Check if extension content script is present
+      console.log('%c🧪 TEST PAGE LOADED', 'color: green; font-size: 16px; font-weight: bold');
+      console.log('Waiting for content script to load...');
+
+      // Listen for clicks on test element
+      document.getElementById('testElement').addEventListener('contextmenu', () => {
+        clickStatus.innerHTML = '✅ Right-click detected! Now look for "Extract Data" in the context menu.';
+        clickStatus.className = 'instruction success';
+      });
+    }, 1000);
+  </script>
+</body>
+</html>

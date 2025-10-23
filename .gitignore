@@ -1,0 +1,46 @@
+# Chrome Extension - Web Scraper Assistant
+# .gitignore
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Temporary files
+*.log
+*.tmp
+*.temp
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Node modules (if you ever add build tools)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build outputs (if you ever add a build step)
+dist/
+build/
+
+# Archive files
+*.zip
+*.crx
+*.pem
